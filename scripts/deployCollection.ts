@@ -19,19 +19,13 @@ export async function run(provider: NetworkProvider) {
         )
     );
 
-    // 1) DEPLOY by sending a mint message
+    // Deploy contract with empty message
     await collection.send(
         provider.sender(),
-        { value: toNano("0.3") },
-        {
-            $$type: "MintParams" as const,
-            to: provider.sender().address!!,
-            metadata: beginCell().storeStringTail("Deploy Beast").endCell()
-        }
+        { value: toNano("0.5") },
+        null
     );
 
     await provider.waitForDeploy(collection.address);
     console.log("✅ BeastCollection deployed at:", collection.address.toString());
-
-    console.log("🔥 Deploy Beast minted!");
 }

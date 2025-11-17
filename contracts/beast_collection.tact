@@ -18,6 +18,10 @@ contract BeastCollection {
         self.itemCode = itemCode_;
     }
 
+    receive() {
+        // Empty receiver for deployment only
+    }
+
     receive(msg: MintParams) {
         require(sender() == self.owner, "Only owner can mint");
 
