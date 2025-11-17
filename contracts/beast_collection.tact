@@ -1,3 +1,6 @@
+
+import "@stdlib/deploy";
+
 message MintParams {
     to: Address;
     metadata: Cell;   // contains ipfs://... stored as a cell
@@ -7,7 +10,7 @@ struct BeastInfo {
     item: Address;
 }
 
-contract BeastCollection {
+contract BeastCollection with Deployable{
     owner: Address;
     itemCode: Cell;
     nextIndex: Int = 0;
@@ -19,7 +22,7 @@ contract BeastCollection {
     }
 
     receive() {
-        // Empty receiver for deployment only
+        // Empty message for deployment only
     }
 
     receive(msg: MintParams) {
