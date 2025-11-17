@@ -4,9 +4,9 @@ import { BeastCollection } from "../build/BeastCollection/BeastCollection_BeastC
 
 export async function run(provider: NetworkProvider) {
     const collection = provider.open(
-        BeastCollection.fromAddress(Address.parse("PASTE_COLLECTION"))
+        BeastCollection.fromAddress(Address.parse("EQAGp8NE_SMTkMsbpOvc9Txs_VysLE0iJPYIoZJjHDPdHu7Z"))
     );
 
-    const info = await collection.getGetBeast(0); 
+    const info = await collection.getGetBeast(0n); 
     console.log("Beast #0 address:", info?.item.toString());
 }

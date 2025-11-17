@@ -68,4 +68,7 @@ contract BeastCollection {
         if (a == null) { return null; }
         return BeastInfo { item: a!! };
     }
+    get fun get_owner(): Address {
+    return self.owner;
+    }
 }
