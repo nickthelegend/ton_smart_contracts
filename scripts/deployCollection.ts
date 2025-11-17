@@ -9,7 +9,7 @@ export async function run(provider: NetworkProvider) {
     console.log("🚀 Deploying BeastCollection...");
 
     // Load BeastItem code BOC
-    const itemCodeBoc = readFileSync("build/BeastItem.code.boc");
+    const itemCodeBoc = readFileSync("build\\BeastCollection\\BeastCollection_BeastCollection.code.boc");
     const itemCode = Cell.fromBoc(itemCodeBoc)[0];
 
     // Deploy using provider.sender() as owner_
