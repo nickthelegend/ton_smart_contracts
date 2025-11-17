@@ -1,12 +1,13 @@
-
-message TransferParams {
-    newOwner: Address;
-}
+// BeastItem.tact
 
 struct Stats {
     attack: Int;
     defense: Int;
     speed: Int;
+}
+
+message Transfer {
+    newOwner: Address;
 }
 
 contract BeastItem {
@@ -16,7 +17,6 @@ contract BeastItem {
     speed: Int;
     metadata: Cell;
 
-    // Proper constructor – no parameters in contract header
     init(owner_: Address, attack_: Int, defense_: Int, speed_: Int, metadata_: Cell) {
         self.owner = owner_;
         self.attack = attack_;
@@ -25,13 +25,9 @@ contract BeastItem {
         self.metadata = metadata_;
     }
 
-    receive(msg: TransferParams) {
+    receive(msg: Transfer) {
         require(sender() == self.owner, "Only owner can transfer");
         self.owner = msg.newOwner;
-    }
-
-    receive() {
-        cashback(sender());
     }
 
     get fun get_owner(): Address {
@@ -39,7 +35,7 @@ contract BeastItem {
     }
 
     get fun get_stats(): Stats {
-        return Stats{
+        return Stats {
             attack: self.attack,
             defense: self.defense,
             speed: self.speed
