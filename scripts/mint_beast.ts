@@ -6,10 +6,10 @@ export async function run(provider: NetworkProvider) {
 
     const collection = provider.open(
         BeastCollection.fromAddress(
-            Address.parse("kQAX4A5BuUJ2hInk1mb8qR_SiGw7u1qyTqOFkpn9-v7YzSjD")
+            Address.parse("EQBwPPzw_9R08z5CtGXb3dgA768VYvE07iUkGNQqW3n3nExd")
         )
     );
-
+    
     await collection.send(
   provider.sender(),
   { value: toNano("0.1") },
