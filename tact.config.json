@@ -10,6 +10,26 @@
         "external": false
       },
       "mode": "full"
+    },
+    {
+      "name": "BeastItem",
+      "path": "contracts/beast_item.tact",
+      "output": "build\\BeastItem",
+      "options": {
+        "debug": false,
+        "external": false
+      },
+      "mode": "full"
+    },
+    {
+      "name": "BeastCollection",
+      "path": "contracts/beast_collection.tact",
+      "output": "build\\BeastCollection",
+      "options": {
+        "debug": false,
+        "external": false
+      },
+      "mode": "full"
     }
   ]
 }
