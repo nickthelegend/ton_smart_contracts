@@ -1,9 +1,6 @@
 message MintParams {
     to: Address;
-    attack: Int;
-    defense: Int;
-    speed: Int;
-    metadata: Cell;
+    metadata: Cell;   // contains ipfs://... stored as a cell
 }
 
 struct BeastInfo {
@@ -27,36 +24,27 @@ contract BeastCollection {
         let idx = self.nextIndex;
         self.nextIndex += 1;
 
-        // Build DATA cell for BeastItem.init(...)
+        // Build DATA cell for BeastItem.init(owner, metadata)
         let data = beginCell()
             .storeAddress(msg.to)
-            .storeInt(msg.attack, 32)
-            .storeInt(msg.defense, 32)
-            .storeInt(msg.speed, 32)
             .storeRef(msg.metadata)
             .endCell();
 
-        // FIXED: Proper typed StateInit
         let stateInit = StateInit {
             code: self.itemCode,
             data: data
         };
 
-        // compute address (now works)
         let itemAddr = contractAddress(stateInit);
 
-        // store index → address
+        // store index -> nft address
         self.beasts.set(idx, itemAddr);
 
-        // deploy child BeastItem
+        // deploy nft item
         deploy(DeployParameters {
             init: stateInit,
             value: ton("0.05")
         });
-    }
-
-    receive() {
-        cashback(sender());
     }
 
     get fun total_minted(): Int {
@@ -64,11 +52,14 @@ contract BeastCollection {
     }
 
     get fun get_beast(idx: Int): BeastInfo? {
-        let a = self.beasts.get(idx);
-        if (a == null) { return null; }
-        return BeastInfo { item: a!! };
+        let addr = self.beasts.get(idx);
+        if (addr == null) {
+            return null;
+        }
+        return BeastInfo { item: addr!! };
     }
+
     get fun get_owner(): Address {
-    return self.owner;
+        return self.owner;
     }
 }

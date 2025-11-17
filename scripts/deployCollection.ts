@@ -1,36 +1,37 @@
-import { toNano, Cell } from "@ton/core";
+import { toNano, Cell, beginCell } from "@ton/core";
 import { NetworkProvider } from "@ton/blueprint";
 import { readFileSync } from "fs";
 
-// import generated wrapper AFTER running `tact build`
 import { BeastCollection } from "../build/BeastCollection/BeastCollection_BeastCollection";
 
 export async function run(provider: NetworkProvider) {
     console.log("🚀 Deploying BeastCollection...");
 
-    // Load BeastItem code BOC
-    const itemCodeBoc = readFileSync("build\\BeastCollection\\BeastCollection_BeastCollection.code.boc");
+    // Load BeastItem code
+    const itemCodeBoc = readFileSync("build/BeastItem/BeastItem_BeastItem.code.boc");
     const itemCode = Cell.fromBoc(itemCodeBoc)[0];
 
-    // Deploy using provider.sender() as owner_
+    // Create contract instance
     const collection = provider.open(
         await BeastCollection.fromInit(
-            provider.sender().address!!,   // owner_
-            itemCode                       // itemCode_
+            provider.sender().address!!,
+            itemCode
         )
     );
 
-    // Send deployment message
+    // 1) DEPLOY by sending a mint message
     await collection.send(
         provider.sender(),
+        { value: toNano("0.3") },
         {
-            value: toNano('0.05'),
-        },
-        null,
+            $$type: "MintParams" as const,
+            to: provider.sender().address!!,
+            metadata: beginCell().storeStringTail("Deploy Beast").endCell()
+        }
     );
 
-    // Wait until contract is fully deployed
     await provider.waitForDeploy(collection.address);
-
     console.log("✅ BeastCollection deployed at:", collection.address.toString());
+
+    console.log("🔥 Deploy Beast minted!");
 }

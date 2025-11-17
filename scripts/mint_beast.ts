@@ -22,9 +22,6 @@ export async function run(provider: NetworkProvider) {
         {
             $$type: "MintParams",
             to: provider.sender().address!!,
-            attack: BigInt(10),
-            defense: BigInt(10),
-            speed: BigInt(10),
             metadata,
         }
     );
